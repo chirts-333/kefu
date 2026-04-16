@@ -314,7 +314,7 @@ async function handleTelegramUpdate(update) {
 
   const reply = buildMessage({
     sender: "agent",
-    senderName: "Telegram 客服",
+    senderName: "\u5728\u7ebf\u5ba2\u670d",
     type: "text",
     text: replyText,
   });

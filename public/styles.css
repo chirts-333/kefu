@@ -295,6 +295,11 @@ textarea {
   gap: 12px;
 }
 
+.composer-inline > .icon-tool-btn,
+.composer-inline > .send-icon-btn {
+  flex: 0 0 auto;
+}
+
 .composer-field {
   flex: 1;
   min-width: 0;
@@ -555,9 +560,28 @@ textarea {
 
 .meta-summary {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
   align-items: center;
+}
+
+.meta-summary-main {
+  min-width: 0;
+}
+
+.meta-summary-label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.meta-summary-main strong {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .meta-summary-item {
@@ -795,6 +819,7 @@ textarea {
   .chat-panel {
     min-width: 0;
     width: 100%;
+    background: rgba(250, 252, 250, 0.96);
   }
 
   body.mobile-chat-open .contact-sidebar {
@@ -807,7 +832,8 @@ textarea {
   }
 
   .meta-summary {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
   }
 
   .bubble-row {
@@ -816,6 +842,8 @@ textarea {
 
   .chat-header {
     padding: 14px 14px 12px;
+    gap: 12px;
+    align-items: flex-start;
   }
 
   .chat-header p {
@@ -823,9 +851,15 @@ textarea {
     font-size: 13px;
   }
 
+  .chat-header-main {
+    flex: 1;
+    min-width: 0;
+  }
+
   .chat-header > .ghost-btn {
     flex: 0 0 auto;
     align-self: flex-start;
+    width: auto;
   }
 
   .message-list {
@@ -884,6 +918,7 @@ textarea {
 
   .composer-inline {
     gap: 8px;
+    align-items: flex-end;
   }
 
   .composer-field textarea {
@@ -903,6 +938,24 @@ textarea {
 
   .client-meta {
     margin: 8px 12px 0;
+    padding: 8px 10px;
+  }
+
+  .meta-summary {
+    align-items: center;
+  }
+
+  .meta-summary-main {
+    padding: 4px 0;
+  }
+
+  .meta-summary-label {
+    margin-bottom: 2px;
+    font-size: 10px;
+  }
+
+  .meta-summary-main strong {
+    font-size: 14px;
   }
 
   .settings-card {
@@ -921,9 +974,38 @@ textarea {
     align-items: stretch;
   }
 
-  .primary-btn,
-  .ghost-btn {
+  .settings-card .primary-btn,
+  .settings-card .ghost-btn,
+  .settings-inline-actions .ghost-btn,
+  .quick-reply-editor .ghost-btn,
+  .note-editor .ghost-btn {
     width: 100%;
+  }
+
+  .filter-row > .ghost-btn,
+  .chat-header > .ghost-btn,
+  .chat-header-actions > .ghost-btn,
+  .composer-inline > .icon-tool-btn,
+  .composer-inline > .send-icon-btn,
+  .quick-reply-bar .quick-reply-chip,
+  .contact-card {
+    width: auto;
+  }
+
+  .filter-row > .ghost-btn {
+    flex: 1 1 0;
+  }
+
+  .composer-inline > .icon-tool-btn,
+  .composer-inline > .send-icon-btn {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .chat-header-actions > .ghost-btn {
+    flex: 0 0 auto;
   }
 
   .contact-list {

@@ -234,17 +234,9 @@ function renderClientMeta(client) {
   clientMeta.innerHTML = `
     <details id="clientMetaDetails" class="meta-details" ${clientMetaExpanded ? "open" : ""}>
       <summary class="meta-summary">
-        <div class="meta-summary-item">
-          <span>客户昵称</span>
-          <strong>${escapeHtml(client.nickname)}</strong>
-        </div>
-        <div class="meta-summary-item">
-          <span>IP 地址</span>
-          <strong>${escapeHtml(client.ip || "未知")}</strong>
-        </div>
-        <div class="meta-summary-item">
-          <span>最后活跃</span>
-          <strong>${formatTime(client.lastSeen)}</strong>
+        <div class="meta-summary-main">
+          <span class="meta-summary-label">客户信息</span>
+          <strong>${escapeHtml(client.note || client.nickname)}</strong>
         </div>
         <span class="meta-expand-text">${clientMetaExpanded ? "收起" : "展开全部"}</span>
       </summary>
